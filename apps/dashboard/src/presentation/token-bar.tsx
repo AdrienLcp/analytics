@@ -10,10 +10,11 @@ import {
   sitePathFor,
   useLocationAudience,
   useLocationPeriod,
-  useLocationSite
+  useLocationSite,
+  usePendingHref
 } from '@/infrastructure/router/navigation'
 import { Group } from '@/presentation/components/group'
-import { Link } from '@/presentation/components/link'
+import { Link, type LinkProps } from '@/presentation/components/link'
 import {
   ToggleButton,
   ToggleButtonGroup
@@ -30,6 +31,22 @@ import './token-bar.sass'
 
 /** Switching site or period swaps the plate in place, like a tab. */
 const TAB_LIKE = { preventScrollReset: true, replace: true } as const
+
+/** A token leading to an address, marked pending while the router is on its way there. */
+const TokenLink: React.FC<Omit<LinkProps, 'href'> & { href: string }> = (
+  props
+) => {
+  const isPending = usePendingHref() === props.href
+
+  return (
+    <Link
+      {...props}
+      className='token'
+      data-pending={isPending || undefined}
+      routerOptions={TAB_LIKE}
+    />
+  )
+}
 
 const chosenLocale = (keys: Iterable<unknown>): Locale | undefined =>
   [...keys].find(
@@ -61,19 +78,17 @@ export const TokenBar: React.FC = () => {
           </span>
           <div className='tokens'>
             {SITE_IDS.map((site) => (
-              <Link
+              <TokenLink
                 aria-current={site === currentSite ? 'page' : undefined}
-                className='token'
                 href={sitePathFor({
                   audience: currentAudience,
                   period: currentPeriod,
                   site
                 })}
                 key={site}
-                routerOptions={TAB_LIKE}
               >
                 {site}
-              </Link>
+              </TokenLink>
             ))}
           </div>
         </Group>
@@ -83,24 +98,22 @@ export const TokenBar: React.FC = () => {
           </span>
           <div className='tokens'>
             {STATS_PERIODS.map((period) => (
-              <Link
+              <TokenLink
                 aria-current={
                   currentSite !== null && period === currentPeriod
                     ? 'page'
                     : undefined
                 }
                 aria-label={translate('period.long', { period })}
-                className='token'
                 href={sitePathFor({
                   audience: currentAudience,
                   period,
                   site: currentSite ?? DEFAULT_SITE
                 })}
                 key={period}
-                routerOptions={TAB_LIKE}
               >
                 {translate('period.short', { period })}
-              </Link>
+              </TokenLink>
             ))}
           </div>
         </Group>
@@ -110,23 +123,21 @@ export const TokenBar: React.FC = () => {
           </span>
           <div className='tokens'>
             {AUDIENCES.map((audience) => (
-              <Link
+              <TokenLink
                 aria-current={
                   currentSite !== null && audience === currentAudience
                     ? 'page'
                     : undefined
                 }
-                className='token'
                 href={sitePathFor({
                   audience,
                   period: currentPeriod,
                   site: currentSite ?? DEFAULT_SITE
                 })}
                 key={audience}
-                routerOptions={TAB_LIKE}
               >
                 {translate('audience.name', { audience })}
-              </Link>
+              </TokenLink>
             ))}
           </div>
         </Group>

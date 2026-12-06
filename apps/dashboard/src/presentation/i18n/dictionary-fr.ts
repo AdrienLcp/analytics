@@ -327,8 +327,8 @@ export const FR_DICTIONARY = defineDictionary({
     title: 'Mentions légales et confidentialité'
   },
   loading: {
-    body: 'Lecture des chiffres de {site}.',
-    title: 'Mise en page de la planche'
+    figures: 'Lecture des chiffres de {site}.',
+    page: 'Ouverture de « {title} ».'
   },
   masthead: {
     name: 'Analytics',

@@ -3,7 +3,6 @@ import { type RouteObject, redirect } from 'react-router'
 import { SITE_IDS, type SiteId } from '@analytics/protocol/site-ids'
 
 import { NotFoundPage } from '@/features/not-found/not-found-page'
-import { SiteStatsFallback } from '@/features/site-stats/site-stats-fallback'
 import {
   audienceInSearch,
   DEFAULT_SITE,
@@ -12,6 +11,7 @@ import {
   sitePathFor
 } from '@/infrastructure/router/navigation'
 import { RootRoute } from '@/infrastructure/router/root-route'
+import { RouteFallback } from '@/infrastructure/router/route-skeleton'
 import { ErrorScreen } from '@/presentation/error-screen'
 
 /**
@@ -60,7 +60,7 @@ export const routes: RouteObject[] = [
   {
     Component: RootRoute,
     children: [
-      { Component: SiteStatsFallback, index: true, loader: openDefaultSite },
+      { index: true, loader: openDefaultSite },
       ...SITE_IDS.map(siteRouteFor),
       {
         lazy: async () => ({
@@ -71,6 +71,6 @@ export const routes: RouteObject[] = [
       { Component: NotFoundPage, path: '*' }
     ],
     ErrorBoundary: ErrorScreen,
-    HydrateFallback: SiteStatsFallback
+    HydrateFallback: RouteFallback
   }
 ]

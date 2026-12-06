@@ -29,3 +29,8 @@
 
     .link
       @include link.running-link
+
+      // On its way to the legal page: faint until it arrives.
+      &[data-pending]
+        cursor: progress
+        opacity: var(--opacity-dimmed)

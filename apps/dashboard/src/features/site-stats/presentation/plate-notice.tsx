@@ -1,4 +1,3 @@
-import { classNames } from '@adrienlcp/react'
 import type React from 'react'
 
 import './plate-notice.sass'
@@ -10,8 +9,6 @@ type PlateNoticeProps = {
   children: React.ReactNode
   /** Pinned to the field's baseline, where the zero of an axis sits. */
   baseline?: React.ReactNode
-  /** Breathes slowly while something is on its way. */
-  isPending?: boolean
   title: string
 }
 
@@ -23,10 +20,9 @@ export const PlateNotice: React.FC<PlateNoticeProps> = ({
   axis,
   baseline,
   children,
-  isPending = false,
   title
 }) => (
-  <div className={classNames('plate-notice', isPending && 'is-pending')}>
+  <div className='plate-notice'>
     <div className='field'>
       <div className='copy'>
         <h3>{title}</h3>

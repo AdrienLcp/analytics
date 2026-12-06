@@ -320,8 +320,8 @@ export const EN_DICTIONARY = defineDictionary({
     title: 'Legal notice and privacy'
   },
   loading: {
-    body: 'Reading the figures for {site}.',
-    title: 'Setting the plate'
+    figures: 'Reading the figures for {site}.',
+    page: 'Opening {title}.'
   },
   masthead: {
     name: 'Analytics',

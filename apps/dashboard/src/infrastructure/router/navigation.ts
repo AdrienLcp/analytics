@@ -1,5 +1,6 @@
 import {
   generatePath,
+  type Location,
   type PathParam,
   useLoaderData,
   useLocation,
@@ -100,12 +101,41 @@ export const useIsRouteLoading = (): boolean =>
   useNavigation().state === 'loading'
 
 /** Asks the current page's loader again — the way out of a failed read. */
-export const useRetryRouteData = (): (() => void) => {
+export const useRetryRouteData = (): {
+  isRetrying: boolean
+  retry: () => void
+} => {
   const revalidator = useRevalidator()
 
-  return () => {
-    void revalidator.revalidate()
+  return {
+    isRetrying: revalidator.state === 'loading',
+    retry: () => {
+      void revalidator.revalidate()
+    }
   }
+}
+
+/**
+ * Where a wait leads while one runs: the next address, or the current one
+ * asked again. `null` once every screen has what it shows.
+ */
+export const usePendingLocation = (): Location | null => {
+  const navigation = useNavigation()
+  const revalidator = useRevalidator()
+  const location = useLocation()
+
+  if (navigation.location !== undefined) return navigation.location
+
+  return revalidator.state === 'loading' ? location : null
+}
+
+/** The address a press is on its way to, to mark that press pending. */
+export const usePendingHref = (): string | null => {
+  const { location } = useNavigation()
+
+  return location === undefined
+    ? null
+    : `${location.pathname}${location.search}`
 }
 
 /** Whatever the root boundary caught, flattened to one line for the console. */

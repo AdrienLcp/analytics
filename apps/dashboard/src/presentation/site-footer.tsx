@@ -1,6 +1,6 @@
 import type React from 'react'
 
-import { paths } from '@/infrastructure/router/navigation'
+import { paths, usePendingHref } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import { RichText } from '@/presentation/i18n/rich-text'
@@ -15,6 +15,7 @@ import './site-footer.sass'
  */
 export const SiteFooter: React.FC = () => {
   const { locale, translate } = useI18n()
+  const isLegalPending = usePendingHref() === paths.legal
 
   const authorLink = (children: string): React.ReactNode => (
     <Link className='link' href={AUTHOR.siteHref[locale]}>
@@ -38,7 +39,11 @@ export const SiteFooter: React.FC = () => {
       <Link className='link' href={SOURCE_REPOSITORY_HREF}>
         {translate('footer.source')}
       </Link>
-      <Link className='link' href={paths.legal}>
+      <Link
+        className='link'
+        data-pending={isLegalPending || undefined}
+        href={paths.legal}
+      >
         {translate('footer.legal')}
       </Link>
     </footer>

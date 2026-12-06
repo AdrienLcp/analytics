@@ -1,0 +1,16 @@
+@layer components
+  // The page and the skeleton of the next one share a cell, the skeleton on top.
+  .route-stage
+    display: grid
+    flex: 1
+
+    > *,
+    .route-pending > *
+      grid-area: 1 / 1
+      min-width: 0
+
+  .route-pending
+    display: contents
+
+    > *
+      z-index: 1

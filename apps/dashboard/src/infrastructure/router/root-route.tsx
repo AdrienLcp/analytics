@@ -9,9 +9,13 @@ import {
   useNavigate
 } from 'react-router'
 
+import { usePendingLocation } from '@/infrastructure/router/navigation'
+import { RouteSkeleton } from '@/infrastructure/router/route-skeleton'
 import { SCROLL_POSITIONS_KEY } from '@/infrastructure/storage/session-storage-keys'
 import { AppShell } from '@/presentation/app-shell'
 import { RouterProvider } from '@/presentation/components/router-provider'
+
+import './root-route.sass'
 
 declare module 'react-aria-components' {
   interface RouterConfig {
@@ -39,9 +43,18 @@ const ignoreSupersededNavigation = (error: unknown): void => {
   throw error
 }
 
+/**
+ * The page and, while a wait runs, the skeleton of the screen it leads to,
+ * laid over it once the wait outlasts a beat. Both sit in one view
+ * transition, so the loaded screen cross-fades out of the skeleton: as a
+ * new page when the path changes, as an update when only the query does.
+ * A wait starting plays no transition: it would hold the next commit back
+ * until it ends, and a fast answer would then outlast the beat.
+ */
 export const RootRoute: React.FC = () => {
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const pendingLocation = usePendingLocation()
 
   return (
     <RouterProvider
@@ -53,8 +66,21 @@ export const RootRoute: React.FC = () => {
       {...hrefResolution}
     >
       <AppShell>
-        <ViewTransition default='none' enter='auto' exit='auto' key={pathname}>
-          <Outlet />
+        <ViewTransition
+          default='none'
+          enter='auto'
+          exit='auto'
+          key={pathname}
+          update={pendingLocation === null ? 'auto' : 'none'}
+        >
+          <div className='route-stage'>
+            <Outlet />
+            {pendingLocation === null ? null : (
+              <div className='route-pending'>
+                <RouteSkeleton location={pendingLocation} />
+              </div>
+            )}
+          </div>
         </ViewTransition>
       </AppShell>
       <ScrollRestoration storageKey={SCROLL_POSITIONS_KEY} />

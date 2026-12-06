@@ -1,0 +1,33 @@
+// Pure module: mixins only. A screen's skeleton, as this app draws it.
+
+@use '@adrienlcp/styles/skeleton'
+
+/// The skeleton's root: it fades in once a wait outlasts the beat, and the
+/// paper it is printed on covers the screen being left. The beat is the
+/// brick's 250ms, not this app's slower `--transition-base`.
+@mixin screen
+  --transition-base: 250ms
+
+  @include skeleton.after-a-beat
+
+  background: var(--paper)
+  background-attachment: fixed
+
+/// A block standing in for one line of text: the line's height, inked a
+/// little shorter so stacked lines read apart.
+@mixin line
+  @include skeleton.bone
+
+  background-clip: content-box
+  block-size: 1lh
+  box-sizing: border-box
+  display: block
+  padding-block: 0.25lh
+
+/// A block standing in for a figure, a chart or a control: tinted edge to edge.
+@mixin block
+  @include skeleton.bone
+
+  background-clip: border-box
+  display: block
+  padding-block: 0

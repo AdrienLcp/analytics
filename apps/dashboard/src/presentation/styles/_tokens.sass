@@ -18,6 +18,9 @@
     --ground: light-dark(oklch(96.8% 0.003 308.4), oklch(19.5% 0.003 248))
     --edge-warm: light-dark(oklch(97.6% 0.004 34.3), oklch(21.2% 0.005 39.4))
     --edge-green: light-dark(oklch(95.9% 0.007 151.9), oklch(19.9% 0.009 169.3))
+    // The paper is warm at the top-left corner and green at the bottom-right,
+    // as a printed sheet catches light. Laid fixed, so the page scrolls over it.
+    --paper: radial-gradient(110% 70% at 0% 0%, var(--edge-warm) 0%, transparent 60%), radial-gradient(110% 70% at 100% 100%, var(--edge-green) 0%, transparent 60%), var(--ground)
     --ink: light-dark(oklch(20.8% 0.005 248.1), oklch(93.7% 0.006 84.6))
     --ink-2: light-dark(oklch(43.4% 0.008 255.5), oklch(74.1% 0.007 88.7))
     --ink-3: light-dark(oklch(54% 0.005 258.3), oklch(60.3% 0.005 91.5))

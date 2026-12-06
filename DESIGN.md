@@ -230,6 +230,7 @@ Square-cut, ruled, typographic.
 - **Hover:** `seal` fill, `ink` border.
 - **Current:** `ink` fill and border, `on-ink` text; marked by `aria-current="page"` or `data-selected`.
 - **Pressed:** inked like the current choice while held, so a tap on a phone shows at once.
+- **Pending:** the press whose page is on its way is inked like the current choice at `--opacity-dimmed`, with a progress cursor, until the page arrives; marked by `data-pending` (react-aria's on the retry button).
 - **Focus:** the shared ink ring (2px, 3px offset).
 - **Transition:** background and border at 160ms, `cubic-bezier(0.16, 1, 0.3, 1)`.
 - The same control serves as the retry and reload buttons on error screens.
@@ -260,7 +261,11 @@ Each list opens with a full-ink rule, a 22px title and a label-type total on the
 
 ### Empty and pending states
 
-A real empty state, never sample figures: a dot-screen field (`dot`, 14px grid) behind a `ground`-backed copy block with a Headline-sized heading and the install snippet in a ruled mono block. Pending lists show dotted placeholder bars; while loading, the field breathes (2.4s), and holds still under reduced motion: the dotted bars and the copy say it is waiting.
+A real empty state, never sample figures: a dot-screen field (`dot`, 14px grid) behind a `ground`-backed copy block with a Headline-sized heading and the install snippet in a ruled mono block. Pending lists show dotted placeholder bars: the copy says what will fill them.
+
+### Waits
+
+A wait draws the screen to come, never a spinner or a blank plate. Each lazy page has its skeleton beside it (`site-stats-page-skeleton.tsx`, `legal-page-skeleton.tsx`), built from the page's own classes so its regions sit at their real sizes: the site's name, the plate's title, the list titles, the speed metrics and the legal title stay as text, every figure and sentence is a block tinted from `currentColor` with a slow sheen (`@adrienlcp/styles/skeleton`, held still under reduced motion). It shows on a cold load in place of the page, and over the page being left while a site, a period, a traffic, the legal page or a retry loads. A wait settled within 250ms shows nothing new: the old plate dims, and the press that started it reads as pending. Past that beat the skeleton fades in on the `paper`, and the loaded page cross-fades out of it through React's `ViewTransition`; a screen reader hears the wait from a `WaitingStatus`.
 
 ### Navigation
 

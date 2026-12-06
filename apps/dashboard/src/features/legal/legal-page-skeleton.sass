@@ -1,0 +1,22 @@
+@use '@/presentation/styles/layout'
+@use '@/presentation/styles/wait'
+
+@layer components
+  .legal-page-skeleton
+    @include wait.screen
+
+    .bone
+      @include wait.line
+
+    .short
+      inline-size: 60%
+
+    .legal-section h2 .bone
+      inline-size: 75%
+
+    // A line the page wraps onto only on a phone.
+    .narrow-only
+      display: none
+
+      @include layout.below-narrow
+        display: block

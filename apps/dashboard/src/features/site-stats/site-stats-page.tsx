@@ -10,8 +10,8 @@ import { Main } from '@/presentation/components/main'
 import { EmptyPlate } from './presentation/empty-plate'
 import { FullPlate } from './presentation/full-plate'
 import { PlateError } from './presentation/plate-error'
-import { PlateLoading } from './presentation/plate-loading'
 import { useSiteStatsData } from './site-stats-loader'
+import { SiteStatsPageSkeleton } from './site-stats-page-skeleton'
 
 import './site-stats-page.sass'
 
@@ -22,15 +22,16 @@ import './site-stats-page.sass'
 export const SiteStatsPage: React.FC = () => {
   const { period, site, stats } = useSiteStatsData()
   const isLoading = useIsRouteLoading()
-  const retry = useRetryRouteData()
+  const { isRetrying, retry } = useRetryRouteData()
 
   const plate = (): React.ReactNode => {
     if (stats.status === 'failure') {
       return stats.error === 'aborted' ? (
-        <PlateLoading site={site} />
+        <SiteStatsPageSkeleton period={period} site={site} />
       ) : (
         <PlateError
           error={stats.error}
+          isRetrying={isRetrying}
           onRetry={retry}
           period={period}
           site={site}

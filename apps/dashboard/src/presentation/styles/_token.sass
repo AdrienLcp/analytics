@@ -29,6 +29,14 @@
   &[data-pressed]
     @include token-current
 
+/// A press whose wait is running: drawn as the choice it is about to be,
+/// faint until the screen it leads to arrives.
+@mixin token-pending
+  @include token-current
+
+  cursor: progress
+  opacity: var(--opacity-dimmed)
+
 /// The current choice, whichever attribute the control marks it with.
 @mixin token-current
   background: var(--ink)

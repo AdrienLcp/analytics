@@ -53,6 +53,9 @@
       &[data-selected]
         @include token.token-current
 
+      &[data-pending]
+        @include token.token-pending
+
     @include layout.below-medium
       .bar-inner
         column-gap: var(--space-2xl)
