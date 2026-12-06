@@ -1,3 +1,5 @@
+@use '@adrienlcp/styles/skeleton'
+
 @layer components
   // The page and the skeleton of the next one share a cell, the skeleton on top.
   .route-stage
@@ -9,8 +11,15 @@
       grid-area: 1 / 1
       min-width: 0
 
+  // Drawn once the wait outlasted its beat, so it fades in at once.
   .route-pending
     display: contents
 
     > *
+      @include skeleton.fades-in
+
       z-index: 1
+
+  // A cold load has no beat behind it yet: the skeleton waits one of its own.
+  .route-fallback > *
+    @include skeleton.after-a-beat

@@ -6,7 +6,11 @@ import { isSiteId } from '@analytics/protocol/site-ids'
 
 import { LegalPageSkeleton } from '@/features/legal/legal-page-skeleton'
 import { SiteStatsPageSkeleton } from '@/features/site-stats/site-stats-page-skeleton'
-import { paths, periodInSearch } from '@/infrastructure/router/navigation'
+import {
+  DEFAULT_SITE,
+  paths,
+  periodInSearch
+} from '@/infrastructure/router/navigation'
 import { AppShell } from '@/presentation/app-shell'
 import { Main } from '@/presentation/components/main'
 
@@ -21,7 +25,11 @@ export const RouteSkeleton: React.FC<RouteSkeletonProps> = ({ location }) => {
     return <LegalPageSkeleton />
   }
 
-  const site = matchPath(paths.site, location.pathname)?.params.site
+  // The bare address opens the first site.
+  const site =
+    location.pathname === paths.root
+      ? DEFAULT_SITE
+      : matchPath(paths.site, location.pathname)?.params.site
 
   return site !== undefined && isSiteId(site) ? (
     <SiteStatsPageSkeleton
@@ -41,9 +49,9 @@ export const RouteFallback: React.FC = () => {
   const location = useLocation()
 
   return (
-    <ViewTransition default='none' exit='auto'>
+    <ViewTransition default='none' exit='fade-leave'>
       <AppShell>
-        <Main>
+        <Main className='route-fallback'>
           <RouteSkeleton location={location} />
         </Main>
       </AppShell>

@@ -2,11 +2,14 @@
 
 @use '@adrienlcp/styles/reset.css'
 @use '@adrienlcp/styles/reduced-motion.css'
+@use '@adrienlcp/styles/skeleton'
 @use './focus'
 @use './fonts'
 @use './layout'
 @use './tokens'
 @use './typography'
+
+@include skeleton.view-transitions
 
 @layer base
   html

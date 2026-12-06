@@ -32,7 +32,7 @@ import './token-bar.sass'
 /** Switching site or period swaps the plate in place, like a tab. */
 const TAB_LIKE = { preventScrollReset: true, replace: true } as const
 
-/** A token leading to an address, marked pending while the router is on its way there. */
+/** A token leading to an address, marked on its way while the router goes exactly there. */
 const TokenLink: React.FC<Omit<LinkProps, 'href'> & { href: string }> = (
   props
 ) => {
@@ -42,7 +42,7 @@ const TokenLink: React.FC<Omit<LinkProps, 'href'> & { href: string }> = (
     <Link
       {...props}
       className='token'
-      data-pending={isPending || undefined}
+      data-on-its-way={isPending || undefined}
       routerOptions={TAB_LIKE}
     />
   )

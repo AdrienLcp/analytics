@@ -1,6 +1,5 @@
 import {
   generatePath,
-  type Location,
   type PathParam,
   useLoaderData,
   useLocation,
@@ -116,20 +115,10 @@ export const useRetryRouteData = (): {
 }
 
 /**
- * Where a wait leads while one runs: the next address, or the current one
- * asked again. `null` once every screen has what it shows.
+ * The address a press is on its way to, query included: the token bar marks
+ * only the token leading exactly there, where `data-pending` also marks a
+ * token with no query on the same page.
  */
-export const usePendingLocation = (): Location | null => {
-  const navigation = useNavigation()
-  const revalidator = useRevalidator()
-  const location = useLocation()
-
-  if (navigation.location !== undefined) return navigation.location
-
-  return revalidator.state === 'loading' ? location : null
-}
-
-/** The address a press is on its way to, to mark that press pending. */
 export const usePendingHref = (): string | null => {
   const { location } = useNavigation()
 
