@@ -230,7 +230,7 @@ Square-cut, ruled, typographic.
 - **Hover:** `seal` fill, `ink` border.
 - **Current:** `ink` fill and border, `on-ink` text; marked by `aria-current="page"` or `data-selected`.
 - **Pressed:** inked like the current choice while held, so a tap on a phone shows at once.
-- **Pending:** the press whose page is on its way is inked like the current choice at `--opacity-dimmed`, with a progress cursor, until the page arrives; marked by `data-on-its-way` on a token, which only the token leading exactly there carries, and by `data-pending` on any other link, which `AriaRouterProvider` from `@adrienlcp/react-router` sets (react-aria's on the retry button).
+- **Pending:** the press whose page is on its way is inked like the current choice at `--opacity-dimmed`, with a progress cursor, until the page arrives; marked by `data-pending`, which `AriaRouterProvider` from `@adrienlcp/react-router` sets on every link leading exactly there (react-aria's on the retry button).
 - **Focus:** the shared ink ring (2px, 3px offset).
 - **Transition:** background and border at 160ms, `cubic-bezier(0.16, 1, 0.3, 1)`.
 - The same control serves as the retry and reload buttons on error screens.

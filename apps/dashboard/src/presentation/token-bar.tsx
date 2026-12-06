@@ -10,8 +10,7 @@ import {
   sitePathFor,
   useLocationAudience,
   useLocationPeriod,
-  useLocationSite,
-  usePendingHref
+  useLocationSite
 } from '@/infrastructure/router/navigation'
 import { Group } from '@/presentation/components/group'
 import { Link, type LinkProps } from '@/presentation/components/link'
@@ -32,20 +31,11 @@ import './token-bar.sass'
 /** Switching site or period swaps the plate in place, like a tab. */
 const TAB_LIKE = { preventScrollReset: true, replace: true } as const
 
-/** A token leading to an address, marked on its way while the router goes exactly there. */
+/** A token leading to an address; `AriaRouterProvider` marks it `data-pending` while the router goes there. */
 const TokenLink: React.FC<Omit<LinkProps, 'href'> & { href: string }> = (
   props
 ) => {
-  const isPending = usePendingHref() === props.href
-
-  return (
-    <Link
-      {...props}
-      className='token'
-      data-on-its-way={isPending || undefined}
-      routerOptions={TAB_LIKE}
-    />
-  )
+  return <Link {...props} className='token' routerOptions={TAB_LIKE} />
 }
 
 const chosenLocale = (keys: Iterable<unknown>): Locale | undefined =>

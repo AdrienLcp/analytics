@@ -114,19 +114,6 @@ export const useRetryRouteData = (): {
   }
 }
 
-/**
- * The address a press is on its way to, query included: the token bar marks
- * only the token leading exactly there, where `data-pending` also marks a
- * token with no query on the same page.
- */
-export const usePendingHref = (): string | null => {
-  const { location } = useNavigation()
-
-  return location === undefined
-    ? null
-    : `${location.pathname}${location.search}`
-}
-
 /** Whatever the root boundary caught, flattened to one line for the console. */
 export const useRouteFailure = (): string => {
   const error = useRouteError()
