@@ -1,31 +1,13 @@
-// Pure module: mixins only. A screen's skeleton, as this app draws it.
+// Pure module: mixins only. A screen's wait, as this app draws it.
 
-@use '@adrienlcp/styles/skeleton'
-
-/// The skeleton's root: the paper it is printed on covers the screen being
-/// left, and it fades in at the brick's 250ms, not this app's slower
-/// `--transition-base`. When it arrives is its stage's business.
+/// The wait's root: the paper it is printed on covers the screen being left,
+/// and it fades in at the skeleton brick's 250ms, not this app's slower
+/// `--transition-base`. When it arrives is its stage's business. It is a
+/// screen tall, so the footer waits below the fold rather than rising under
+/// the head and dropping away when the page lands.
 @mixin screen
   --transition-base: 250ms
 
   background: var(--paper)
   background-attachment: fixed
-
-/// A block standing in for one line of text: the line's height, inked a
-/// little shorter so stacked lines read apart.
-@mixin line
-  @include skeleton.bone
-
-  background-clip: content-box
-  block-size: 1lh
-  box-sizing: border-box
-  display: block
-  padding-block: 0.25lh
-
-/// A block standing in for a figure, a chart or a control: tinted edge to edge.
-@mixin block
-  @include skeleton.bone
-
-  background-clip: border-box
-  display: block
-  padding-block: 0
+  min-block-size: 100svh

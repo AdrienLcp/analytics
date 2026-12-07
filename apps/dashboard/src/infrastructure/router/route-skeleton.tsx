@@ -6,17 +6,13 @@ import { isSiteId } from '@analytics/protocol/site-ids'
 
 import { LegalPageSkeleton } from '@/features/legal/legal-page-skeleton'
 import { SiteStatsPageSkeleton } from '@/features/site-stats/site-stats-page-skeleton'
-import {
-  DEFAULT_SITE,
-  paths,
-  periodInSearch
-} from '@/infrastructure/router/navigation'
+import { DEFAULT_SITE, paths } from '@/infrastructure/router/navigation'
 import { AppShell } from '@/presentation/app-shell'
 import { Main } from '@/presentation/components/main'
 
 type RouteSkeletonProps = {
   /** Where the wait leads: the skeleton drawn is that screen's. */
-  location: Pick<Location, 'pathname' | 'search'>
+  location: Pick<Location, 'pathname'>
 }
 
 /** The skeleton of the screen an address opens, or nothing when that screen never waits. */
@@ -32,10 +28,7 @@ export const RouteSkeleton: React.FC<RouteSkeletonProps> = ({ location }) => {
       : matchPath(paths.site, location.pathname)?.params.site
 
   return site !== undefined && isSiteId(site) ? (
-    <SiteStatsPageSkeleton
-      period={periodInSearch(new URLSearchParams(location.search))}
-      site={site}
-    />
+    <SiteStatsPageSkeleton site={site} />
   ) : null
 }
 

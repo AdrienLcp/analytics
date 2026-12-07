@@ -27,7 +27,7 @@ export const SiteStatsPage: React.FC = () => {
   const plate = (): React.ReactNode => {
     if (stats.status === 'failure') {
       return stats.error === 'aborted' ? (
-        <SiteStatsPageSkeleton period={period} site={site} />
+        <SiteStatsPageSkeleton site={site} />
       ) : (
         <PlateError
           error={stats.error}
