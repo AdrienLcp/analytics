@@ -3,6 +3,10 @@
 Personal project (`github.com/AdrienLcp`): conventions come from
 `C:/git/toolkit/conventions`, through the `adrien-stack` skill.
 
+Operations (ship, secrets, rollback, database restore, deploy by hand) go
+through `pnpm` scripts listed in `docs/operations/README.md`; run them rather
+than their steps.
+
 ## Where it departs from toolkit
 
 The API follows `backend.md` and `workers.md` as written: `app.ts` builds the

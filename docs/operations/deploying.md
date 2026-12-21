@@ -42,11 +42,11 @@ pnpm ship
 ```
 
 Faster, while the fix is prepared: put the previous version of the Worker
-back at once, with no build (unlocked as in [secrets.md](secrets.md),
-_Unlocking_):
+back at once, with no build (`pnpm cloudflare` reads the Cloudflare token
+from Bitwarden, see [secrets.md](secrets.md)):
 
 ```powershell
-$env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"; pnpm --filter @analytics/api exec wrangler rollback
+pnpm cloudflare rollback
 ```
 
 Or the dashboard: _Workers & Pages → analytics → Deployments_, a previous

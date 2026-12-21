@@ -30,10 +30,11 @@ after the first deploy.
 
 The database is not created by a deploy: `wrangler.jsonc` names it by id. If
 it is gone, its page views are gone with it (see _Restore the database_
-first). Unlocked as in [secrets.md](secrets.md), _Unlocking_:
+first). `pnpm cloudflare` reads the Cloudflare token from Bitwarden
+([secrets.md](secrets.md)):
 
 ```powershell
-$env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"; pnpm --filter @analytics/api exec wrangler d1 create analytics
+pnpm cloudflare d1 create analytics
 ```
 
 Expected: the new `database_id`. Put it in `apps/api/wrangler.jsonc` under
@@ -50,35 +51,30 @@ pnpm --filter @analytics/api cf-typegen
 ## Restore the database
 
 D1 Time Travel brings the database back to any minute of its recent past (7
-days on the free plan), after a bad migration or a mistaken delete. In a
-terminal set up as above:
+days on the free plan), after a bad migration or a mistaken delete:
 
 ```powershell
-pnpm --filter @analytics/api exec wrangler d1 time-travel restore analytics --timestamp=<ISO 8601 time before the damage>
+pnpm cloudflare d1 time-travel restore analytics --timestamp=<ISO 8601 time before the damage>
 ```
 
 Everything written since that time is lost, page views included.
 
 ## Deploy by hand
 
-The last resort, when CI cannot deploy: from a clean clone of `main` only (it
-ships whatever the folder holds). Unlock first ([secrets.md](secrets.md),
-_Unlocking_), then in that terminal:
+The last resort, when CI cannot deploy. It ships whatever the folder holds,
+so it refuses unless `main` is checked out, clean and equal to `origin/main`:
 
 ```powershell
-pnpm install --frozen-lockfile
+pnpm cloudflare --deploy
 ```
 
-```powershell
-$env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"; pnpm run deploy
-```
-
-`pnpm run deploy` builds everything, applies the pending migrations to the
-remote database, then deploys the Worker (`pnpm deploy` without `run` is
-pnpm's own command, not this script). Expected: the migrations applied or
-`No migrations to apply`, `Uploaded analytics`, `Deployed analytics triggers`
-with the schedule, then `analytics.adrienlcp.com (custom domain)`. Close the
-terminal afterwards: it holds the token.
+It runs `pnpm install --frozen-lockfile`, then `pnpm run deploy`, which builds
+everything, applies the pending migrations to the remote database and deploys
+the Worker, with the Cloudflare token read from Bitwarden for that run only.
+`pnpm cloudflare --dry-run --deploy` makes the checks and prints the commands.
+Expected: the migrations applied or `No migrations to apply`,
+`Uploaded analytics`, `Deployed analytics triggers` with the schedule, then
+`analytics.adrienlcp.com (custom domain)` and `cloudflare: done`.
 
 ## Common errors
 
