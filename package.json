@@ -24,6 +24,7 @@
   "private": true,
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.root.json && pnpm --filter @analytics/protocol build && pnpm --filter @analytics/dashboard build && pnpm --filter @analytics/tracker build && pnpm --filter @analytics/api build",
+    "ci:watch": "node scripts/operations/ci-watch.ts",
     "cloudflare": "node scripts/operations/cloudflare.ts",
     "deploy": "pnpm build && pnpm --filter @analytics/api run deploy",
     "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L && biome migrate --write",
@@ -37,7 +38,8 @@
     "test": "pnpm -r test",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit -p tsconfig.root.json && pnpm -r typecheck",
-    "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm test"
+    "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm test",
+    "worker:secret": "node scripts/operations/worker-secret.ts"
   },
   "type": "module",
   "version": "0.1.0"

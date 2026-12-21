@@ -76,6 +76,20 @@ Expected: the migrations applied or `No migrations to apply`,
 `Uploaded analytics`, `Deployed analytics triggers` with the schedule, then
 `analytics.adrienlcp.com (custom domain)` and `cloudflare: done`.
 
+## Worker secrets
+
+A value the Worker reads at run time is a Worker secret, set from its
+Bitwarden entry ([secrets.md](secrets.md), _Add a secret_):
+
+```powershell
+pnpm worker:secret <NAME> "<entry>"
+```
+
+Expected: Wrangler's `Success! Uploaded secret <NAME>`, then
+`worker:secret: <NAME> set from "<entry>"`. The value goes from Bitwarden to
+Wrangler, run in `apps/api`, without being printed; `--dry-run` checks both
+entries and sets nothing.
+
 ## Common errors
 
 | Message                                                 | Fix                                                                                                                                          |

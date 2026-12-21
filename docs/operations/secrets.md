@@ -2,7 +2,8 @@
 
 Every token lives in the **personal** Bitwarden account and is read by the
 scripts when they run. Nothing is written to disk: no `.env`, no token file.
-The Worker itself reads no secret, so these tokens serve the CI deploy only.
+The Worker itself reads no secret yet, so these tokens serve the CI deploy
+only; one it comes to need goes through _Add a secret_ below.
 
 ## The entries
 
@@ -106,6 +107,18 @@ list of the repository's secrets with today's date beside both.
 4. Revoke the old token on the provider.
 5. Prove it: `pnpm ship` with a commit to ship, or re-run the last CI run
    (`gh run rerun <id>`).
+
+## Add a secret
+
+A value the project needs and nobody else may read — a Worker's admin key, a
+private signing key — enters Bitwarden before anything else, because
+Cloudflare and GitHub never give a secret back.
+
+1. In the personal Bitwarden, folder `Projects`, create a login item named
+   `analytics <VARIABLE>` (`analytics ADMIN_KEY`). Its password is the value;
+   for a random one, Bitwarden's generator at 40 characters or more.
+2. Hand it on: to the Worker (`pnpm worker:secret`, [hosting.md](hosting.md),
+   _Worker secrets_), and to the gitignored `apps/api/.dev.vars` for local dev.
 
 ## Common errors
 

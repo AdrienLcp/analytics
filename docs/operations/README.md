@@ -13,6 +13,22 @@ errors met most often.
 | Roll back, restore the database, deploy by hand | `pnpm cloudflare`   | [hosting.md](hosting.md), [deploying.md](deploying.md) |
 | A step broke                                    | —                   | [troubleshooting.md](troubleshooting.md)               |
 
+## Scripts
+
+Every operation is one command; `--help` on any of them but `deps:upgrade`
+(a chain of pnpm commands, which runs anyway) says what it does,
+what it needs and how it exits. Exit codes: `0` done, `1` a step failed or
+the state was refused (the message says which), `2` a bad option; `ci:watch --no-wait` exits `3` on a run still going.
+
+| Command                                | What it is for, and when                                                                                              | Writes                       |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `pnpm ship`                            | Push `main` and follow the CI run that deploys it; to deploy                                                          | pushes `main`                |
+| `pnpm ci:watch [<sha>]`                | The CI run of a commit, job by job, and the failing log when it is red; after a push, or to read a failure            | nothing                      |
+| `pnpm secrets:sync`                    | The CI's Cloudflare secrets, from Bitwarden; for a new repository or a renewed token                                  | GitHub repository secrets    |
+| `pnpm worker:secret <NAME> "<entry>"`  | A secret the Worker reads, from its Bitwarden entry; after adding or renewing one                                     | the Worker's secret          |
+| `pnpm cloudflare <wrangler arguments>` | Wrangler against the account with the token from Bitwarden; to roll back, restore the database, or `--deploy` by hand | what Wrangler does           |
+| `pnpm deps:upgrade`                    | Every dependency, pnpm and Biome's config to their latest; when updating them                                         | `package.json`, the lockfile |
+
 ## Where things live
 
 | What                  | Where                                                                                             |
