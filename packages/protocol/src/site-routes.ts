@@ -57,7 +57,8 @@ export const SITE_ROUTES = {
     '/e/:eventId/organiser',
     '/e/:eventId/umpire',
     '/e/:eventId/umpire/:umpireCode'
-  ]
+  ],
+  tally: ['/', '/legal']
 } as const satisfies Record<SiteId, readonly RoutePattern[]>
 
 export const routeOfSitePath = ({

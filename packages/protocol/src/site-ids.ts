@@ -6,7 +6,8 @@ export const SITE_IDS = [
   'portfolio',
   'melee',
   'on-record',
-  'scoreboard'
+  'scoreboard',
+  'tally'
 ] as const
 
 export type SiteId = (typeof SITE_IDS)[number]

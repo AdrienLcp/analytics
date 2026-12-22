@@ -9,7 +9,8 @@ const SITE_ORIGINS = {
   melee: ['https://melee.adrienlcp.com'],
   'on-record': ['https://on-record.adrienlcp.com'],
   portfolio: ['https://adrienlcp.com'],
-  scoreboard: ['https://scoreboard.adrienlcp.com']
+  scoreboard: ['https://scoreboard.adrienlcp.com'],
+  tally: ['https://tally.adrienlcp.com']
 } as const satisfies Record<SiteId, readonly string[]>
 
 export const isOriginOfSite = ({
