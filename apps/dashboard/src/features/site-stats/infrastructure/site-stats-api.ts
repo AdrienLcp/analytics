@@ -18,10 +18,7 @@ import {
  * - `invalid_response` — an answer the contract does not describe.
  */
 export type SiteStatsError =
-  | 'aborted'
-  | 'invalid_response'
-  | 'unavailable'
-  | 'unreachable'
+  'aborted' | 'invalid_response' | 'unavailable' | 'unreachable'
 
 const siteStatsPathFor = ({
   audience,

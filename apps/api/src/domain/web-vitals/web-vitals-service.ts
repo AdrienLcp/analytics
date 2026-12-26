@@ -17,9 +17,7 @@ import type { WebVitalsStore } from './web-vitals-store'
 export type RecordWebVitalsError = 'foreign_origin' | 'storage_unavailable'
 
 export type RecordWebVitalsOutcome =
-  | 'recorded'
-  | 'ignored_bot'
-  | 'nothing_measured'
+  'recorded' | 'ignored_bot' | 'nothing_measured'
 
 export const recordWebVitals = async ({
   beacon,

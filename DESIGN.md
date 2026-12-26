@@ -117,6 +117,7 @@ The density is editorial rather than dashboard: generous vertical rhythm (88 to 
 The privacy claim is part of the visual system: the page ends on a colophon of what is counted and what is never recorded, set with the same weight as the figures.
 
 **Key Characteristics:**
+
 - Paper ground with a faint warm top-left and green bottom-right light, fixed behind the scroll.
 - Hairline rules (1px) do all structural work; a rule in full ink opens a section, a rule in `hair` divides within it.
 - Two data colours only: periwinkle for page views, terracotta for visits.
@@ -225,6 +226,7 @@ Square-cut. Tokens, the plate frame, code snippets, the tooltip and the table ca
 ### Tokens (buttons and toggles)
 
 Square-cut, ruled, typographic.
+
 - **Shape:** square (0), 44px tall at the default text size, never below the 44px touch target (`max(var(--target), 2.125rem)`, `2.5rem` on a phone, so it grows with the reader's text size), 14px horizontal padding, label type.
 - **Default:** transparent with a `hair` border, `ink` text.
 - **Hover:** `seal` fill, `ink` border.
