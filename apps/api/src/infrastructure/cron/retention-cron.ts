@@ -3,7 +3,7 @@ import { createRetentionStore } from '@/domain/retention/retention-store'
 import { logger } from '@/infrastructure/logging/logger'
 
 /**
- * The daily Cron Trigger of `wrangler.jsonc`: deletes every row older than the retention
+ * The daily Cron Trigger of `cloudflare.config.ts`: deletes every row older than the retention
  * window, measured from the time the run was scheduled for. A failed run
  * throws, so Cloudflare lists it as failed and the next day retries.
  */

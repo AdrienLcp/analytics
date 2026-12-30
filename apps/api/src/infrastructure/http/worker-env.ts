@@ -11,7 +11,7 @@ export type Stores = {
   webVitals: WebVitalsStore
 }
 
-/** Hono's view of the Worker: the bindings `wrangler.jsonc` declares, typed by `wrangler types`, and the stores. */
+/** Hono's view of the Worker: the bindings `cloudflare.config.ts` declares, and the stores. */
 export type WorkerEnv = {
   Bindings: Env
   Variables: { stores: Stores }

@@ -5,25 +5,11 @@ import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import react from '@vitejs/plugin-react'
 import fontaine from 'fontaine/postcss'
 import { defineConfig } from 'vite'
-import { experimental_readRawConfig } from 'wrangler'
 
 import { API_PREFIX } from '@analytics/protocol/routes'
 
+import { WORKER_DEV_PORT } from '../api/dev-port.ts'
 import { REGIONAL_LOCALES } from './src/presentation/i18n/regional-locales.ts'
-
-/** Where `pnpm dev` at the root serves the Worker: the port `wrangler.jsonc` sets. */
-const workerDevOrigin = (): string => {
-  const { rawConfig } = experimental_readRawConfig({
-    config: resolve(import.meta.dirname, '../api/wrangler.jsonc')
-  })
-  const port = rawConfig.dev?.port
-
-  if (port === undefined) {
-    throw new Error('apps/api/wrangler.jsonc sets no dev.port to proxy to')
-  }
-
-  return `http://localhost:${port}`
-}
 
 /**
  * Each face gets a fallback face of its own, a local font scaled to the same
@@ -65,7 +51,7 @@ export default defineConfig({
   },
   server: {
     port: 5180,
-    proxy: { [API_PREFIX]: workerDevOrigin() },
+    proxy: { [API_PREFIX]: `http://localhost:${WORKER_DEV_PORT}` },
     strictPort: true
   }
 })

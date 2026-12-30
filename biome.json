@@ -32,12 +32,7 @@
   },
   "extends": ["@adrienlcp/biome-config"],
   "files": {
-    "includes": [
-      "!.claude/skills",
-      "!**/.wrangler",
-      "!apps/api/public",
-      "!apps/api/worker-configuration.d.ts"
-    ]
+    "includes": ["!.claude/skills", "!**/.cloudflare", "!apps/api/public"]
   },
   "linter": {
     "rules": {

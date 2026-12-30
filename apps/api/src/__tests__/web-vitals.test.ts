@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 import { siteStatsResponseSchema } from '@analytics/protocol/site-stats'
 import type { WebVitalsSummary } from '@analytics/protocol/web-vitals'
@@ -7,9 +7,7 @@ import { aWebVitalsBeacon, createApiHarness } from './api-harness'
 
 const api = createApiHarness()
 
-beforeAll(api.start)
 beforeEach(api.resetDatabase)
-afterAll(api.stop)
 
 const readWebVitals = async (): Promise<WebVitalsSummary> => {
   const response = await api.request('/api/sites/portfolio/stats')

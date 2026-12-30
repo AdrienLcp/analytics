@@ -2,7 +2,7 @@
 
 The CI workflow validates every push to `main`, then its last step, _Migrate
 and deploy the Worker_, runs `pnpm --filter @analytics/api run deploy`: the
-pending D1 migrations against the remote database, then `wrangler deploy` of
+pending D1 migrations against the remote database, then `cf deploy` of
 the Worker `analytics`. Each push runs on its own; a run whose commit is no
 longer the head of `main` when it gets there skips the deploy, so an older
 commit never overwrites a newer one. There is no staging: a green push is
@@ -42,15 +42,8 @@ pnpm ship
 ```
 
 Faster, while the fix is prepared: put the previous version of the Worker
-back at once, with no build (`pnpm cloudflare` reads the Cloudflare token
-from Bitwarden, see [secrets.md](secrets.md)):
-
-```powershell
-pnpm cloudflare rollback
-```
-
-Or the dashboard: _Workers & Pages → analytics → Deployments_, a previous
-version → _Rollback_. The next deploy replaces the rollback.
+back at once, with no build. In the Cloudflare dashboard: _Workers & Pages →
+analytics → Deployments_, a previous version → _Rollback_. The next deploy replaces the rollback.
 
 A rollback or a revert brings back the code, never the database: a migration
 the deploy applied stays applied. Reverse it with a new migration in

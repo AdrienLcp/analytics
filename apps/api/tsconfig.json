@@ -4,8 +4,12 @@
       "@/*": ["./src/*"],
       "@analytics/protocol/*": ["../../packages/protocol/src/*"]
     },
-    "types": ["./worker-configuration.d.ts", "node"]
+    "types": [
+      "./.cloudflare/types/index.d.ts",
+      "@cloudflare/vitest-plugin/types",
+      "node"
+    ]
   },
   "extends": "../../tsconfig.json",
-  "include": ["src", "vitest.config.ts", "worker-configuration.d.ts"]
+  "include": ["*.ts", "src"]
 }

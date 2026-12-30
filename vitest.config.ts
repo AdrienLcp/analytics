@@ -10,7 +10,8 @@ export default defineConfig({
         'apps/tracker/src/**/*.ts',
         'packages/protocol/src/**/*.ts'
       ],
-      provider: 'v8',
+      // Istanbul: V8 coverage cannot see inside workerd, where the API's tests run.
+      provider: 'istanbul',
       reporter: ['text', 'html', 'json-summary']
     },
     projects: ['apps/*/vitest.config.ts', 'packages/*/vitest.config.ts']

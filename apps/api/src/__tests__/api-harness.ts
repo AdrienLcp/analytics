@@ -1,12 +1,20 @@
-import { resolve } from 'node:path'
-
-import { createTestHarness } from 'wrangler'
+import {
+  applyD1Migrations,
+  createExecutionContext,
+  createScheduledController,
+  reset,
+  waitOnExecutionContext
+} from 'cloudflare:test'
+import { env, exports } from 'cloudflare:workers'
+import { inject } from 'vitest'
 
 import type { PageViewBeacon } from '@analytics/protocol/page-view'
 import type { WebVitalsBeacon } from '@analytics/protocol/web-vitals'
 
+import worker from '@/index'
 import { toDate } from '@/infrastructure/dates'
 
+const WORKER_ORIGIN = 'https://analytics.adrienlcp.com'
 export const PORTFOLIO_ORIGIN = 'https://adrienlcp.com'
 export const BROWSER_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
@@ -46,28 +54,18 @@ type ApiRequestInit = {
 type BeaconSender = { origin?: string; userAgent?: string }
 
 /**
- * The Worker as `wrangler.jsonc` builds it, over a local D1 that `reset()`
+ * The Worker as `cloudflare.config.ts` declares it, over a local D1 that `reset()`
  * recreates empty: the SQL runs exactly as Cloudflare runs it, and no test
  * sees another's page views.
  */
 export const createApiHarness = () => {
-  const server = createTestHarness({
-    workers: [
-      { configPath: resolve(import.meta.dirname, '../../wrangler.jsonc') }
-    ]
-  })
-
-  const start = async () => {
-    await server.listen()
-  }
-
   const resetDatabase = async () => {
-    await server.reset()
-    await server.getWorker<Env>().applyD1Migrations('DB')
+    await reset()
+    await applyD1Migrations(env.DB, inject('d1Migrations'))
   }
 
   const request = (path: string, init?: ApiRequestInit) =>
-    server.fetch(path, init)
+    exports.default.fetch(new URL(path, WORKER_ORIGIN), init)
 
   const postBeacon = (
     path: string,
@@ -106,12 +104,18 @@ export const createApiHarness = () => {
   const sendWebVitals = (beacon: unknown, sender?: BeaconSender) =>
     postBeacon('/api/vitals', beacon, sender)
 
-  /** Fires the Worker's Cron Trigger as if Cloudflare had scheduled it for `scheduledTime`. */
+  /** Runs the Worker's Cron Trigger as if Cloudflare had scheduled it for `scheduledTime`; a failed run throws. */
   const runCron = async (scheduledTime: Temporal.Instant) => {
-    const { outcome } = await server
-      .getWorker<Env>()
-      .scheduled({ cron: '17 3 * * *', scheduledTime: toDate(scheduledTime) })
-    return outcome
+    const context = createExecutionContext()
+    await worker.scheduled(
+      createScheduledController({
+        cron: '17 3 * * *',
+        scheduledTime: toDate(scheduledTime)
+      }),
+      env,
+      context
+    )
+    await waitOnExecutionContext(context)
   }
 
   return {
@@ -121,8 +125,6 @@ export const createApiHarness = () => {
     sendBeacon,
     sendEngagedBeacon,
     sendEngagement,
-    sendWebVitals,
-    start,
-    stop: () => server.close()
+    sendWebVitals
   }
 }

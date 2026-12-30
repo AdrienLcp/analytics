@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
   type SiteStatsResponse,
@@ -9,9 +9,7 @@ import { aBeacon, createApiHarness, PORTFOLIO_ORIGIN } from './api-harness'
 
 const api = createApiHarness()
 
-beforeAll(api.start)
 beforeEach(api.resetDatabase)
-afterAll(api.stop)
 
 const readStats = async (query = ''): Promise<SiteStatsResponse> => {
   const response = await api.request(`/api/sites/portfolio/stats${query}`)

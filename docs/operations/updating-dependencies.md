@@ -22,9 +22,7 @@ Then:
    pnpm validate
    ```
 
-   Expected: lint, spelling, build and tests all pass. A Wrangler bump
-   fails the API build until its types are regenerated:
-   `pnpm --filter @analytics/api cf-typegen`.
+   Expected: lint, spelling, build and tests all pass.
 3. Commit, then `pnpm ship` ([deploying.md](deploying.md)).
 
 The CI actions (`.github/workflows/ci.yml`, the `uses:` lines) are not touched

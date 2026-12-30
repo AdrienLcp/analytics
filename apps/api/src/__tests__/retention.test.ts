@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 import { RETENTION_MONTHS } from '@analytics/protocol/retention'
 import {
@@ -12,9 +12,7 @@ import { aBeacon, aWebVitalsBeacon, createApiHarness } from './api-harness'
 
 const api = createApiHarness()
 
-beforeAll(api.start)
 beforeEach(api.resetDatabase)
-afterAll(api.stop)
 
 const readStats = async (): Promise<SiteStatsResponse> => {
   const response = await api.request('/api/sites/portfolio/stats')
@@ -34,8 +32,7 @@ describe('the retention purge', () => {
   it('[retention] keeps what is younger than the retention window', async () => {
     await collectOneVisit()
 
-    const outcome = await api.runCron(monthsFromNow(RETENTION_MONTHS - 1))
-    expect(outcome).toBe('ok')
+    await api.runCron(monthsFromNow(RETENTION_MONTHS - 1))
 
     const stats = await readStats()
     expect(stats.totals.pageViews).toBe(1)
@@ -45,8 +42,7 @@ describe('the retention purge', () => {
   it('[retention] deletes page views and Web Vitals past the retention window', async () => {
     await collectOneVisit()
 
-    const outcome = await api.runCron(monthsFromNow(RETENTION_MONTHS + 1))
-    expect(outcome).toBe('ok')
+    await api.runCron(monthsFromNow(RETENTION_MONTHS + 1))
 
     const stats = await readStats()
     expect(stats.totals.pageViews).toBe(0)

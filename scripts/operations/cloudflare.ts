@@ -5,36 +5,36 @@ import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
 
 const SCOPE = 'cloudflare'
 
-const USAGE = `pnpm cloudflare — runs Wrangler against the Cloudflare account by hand, the
+const USAGE = `pnpm cloudflare — runs cf against the Cloudflare account by hand, the
 token read from Bitwarden for this run only: never printed, never left in the
-terminal. For what CI cannot do: roll back, restore or recreate the database,
-deploy when CI is down.
+terminal. For what CI cannot do: restore or recreate the database, deploy
+when CI is down.
 
-Usage: pnpm cloudflare [--dry-run] <wrangler arguments>
+Usage: pnpm cloudflare [--dry-run] <cf arguments>
        pnpm cloudflare [--dry-run] --deploy
 
-  <wrangler arguments>  passed to the API's wrangler (apps/api), e.g.
-                          rollback
-                          d1 time-travel restore analytics --timestamp=<ISO time>
-                          d1 create analytics
-  --deploy              deploy by hand: refuses unless main is checked out,
-                        clean and equal to origin/main, then installs the
-                        locked dependencies and runs \`pnpm run deploy\`
-  --dry-run             print what would run, read no secret; with --deploy, still fetch origin and check main
-  -h, --help            this help
+  <cf arguments>  passed to the API's cf (apps/api), e.g.
+                    workers versions list --worker analytics
+                    d1 time-travel restore b2670059-e5c6-4685-8003-d484cbb38cef --timestamp=<ISO time>
+                    d1 create --name analytics
+  --deploy        deploy by hand: refuses unless main is checked out,
+                  clean and equal to origin/main, then installs the
+                  locked dependencies and runs \`pnpm run deploy\`
+  --dry-run       print what would run, read no secret; with --deploy, still fetch origin and check main
+  -h, --help      this help
 
 Needs the Bitwarden entry "${SECRET_ENTRIES.cloudflareToken}" (docs/operations/secrets.md).
-Exits 0 when Wrangler succeeds, 1 when a check refuses, the token cannot be
-read or Wrangler fails, 2 on a bad option. docs/operations/hosting.md`
+Exits 0 when cf succeeds, 1 when a check refuses, the token cannot be
+read or cf fails, 2 on a bad option. docs/operations/hosting.md`
 
 const OWN_FLAGS = new Set(['--deploy', '--dry-run', '--help', '-h'])
 
-/** Our flags come first; everything from the first other argument is Wrangler's. */
+/** Our flags come first; everything from the first other argument is cf's. */
 const splitArguments = (argv: string[]) => {
   const firstForeign = argv.findIndex((argument) => !OWN_FLAGS.has(argument))
   const cut = firstForeign === -1 ? argv.length : firstForeign
 
-  return { flags: new Set(argv.slice(0, cut)), wranglerArgs: argv.slice(cut) }
+  return { cfArgs: argv.slice(cut), flags: new Set(argv.slice(0, cut)) }
 }
 
 /** The command goes through the platform shell: quote what it would split or expand. */
@@ -43,7 +43,7 @@ const quote = (argument: string) =>
     ? argument
     : `"${argument.replaceAll('"', '\\"')}"`
 
-const { flags, wranglerArgs } = splitArguments(process.argv.slice(2))
+const { flags, cfArgs } = splitArguments(process.argv.slice(2))
 
 if (flags.has('--help') || flags.has('-h')) {
   process.stdout.write(`${USAGE}\n`)
@@ -51,9 +51,9 @@ if (flags.has('--help') || flags.has('-h')) {
 }
 
 const deploy = flags.has('--deploy')
-if (deploy === wranglerArgs.length > 0) {
+if (deploy === cfArgs.length > 0) {
   process.stderr.write(
-    `${SCOPE}: give either --deploy or Wrangler arguments\n${USAGE}\n`
+    `${SCOPE}: give either --deploy or cf arguments\n${USAGE}\n`
   )
   process.exit(2)
 }
@@ -83,9 +83,7 @@ if (deploy) refuseUnlessCleanMain()
 
 const commands = deploy
   ? ['pnpm install --frozen-lockfile', 'pnpm run deploy']
-  : [
-      `pnpm --filter @analytics/api exec wrangler ${wranglerArgs.map(quote).join(' ')}`
-    ]
+  : [`pnpm --filter @analytics/api exec cf ${cfArgs.map(quote).join(' ')}`]
 
 if (flags.has('--dry-run')) {
   for (const command of commands) printStep(SCOPE, `would run: ${command}`)
